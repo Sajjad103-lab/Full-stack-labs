@@ -1,0 +1,264 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Sara Khan",
+      "email": "sara1792917858727@example.com",
+      "salt": "b1f73796f1391798cd28ea2fe32ce315",
+      "hash": "e059bdd0591d04a55132dbf3ec36de1b48d6bed99ede526cdec0de5b9a8a75f4"
+    },
+    {
+      "id": 2,
+      "name": "Sara Khan",
+      "email": "sara1795963561537@example.com",
+      "salt": "5fcabd0433f2f0045e5e0d665be2ca9b",
+      "hash": "264bdaae8ce95a59a300d5f96b58a8de30f0ea8ea3510d01efc816cb253bf15b"
+    },
+    {
+      "id": 3,
+      "name": "Sara Khan",
+      "email": "sara1795963653685@example.com",
+      "salt": "3eca46914ad2a695347b1e2fda2e23d7",
+      "hash": "3414bda0d054c12065fcc3d8e75bfd72b1eac448a82e69e0610003d5dbd87c99"
+    },
+    {
+      "id": 4,
+      "name": "Sara Khan",
+      "email": "sara1795963812398@example.com",
+      "salt": "f83550ecffa4773c71f138f1773e7b4b",
+      "hash": "7f1e16156353b8a1829cef5fab01ccbcb375187e7e840c920ae37625e974e31f"
+    }
+  ],
+  "sessions": {
+    "875cd4d59b1350b8e099e5da14796017c982bb230834ab28": 1,
+    "4f646a68927d8270b24474682fa5f32f9b7df19bcf3e5caa": 2,
+    "4f3fb20280e9d9908ea41bb03c327e31b2b40cdca8c30878": 3,
+    "796c782bb03dcb589f19bf8e2dd7f2a5debb665d6b0a247f": 3,
+    "9e5c3044054c67d899bf3c3252dbe1ab9db432ef5e46923f": 4,
+    "195a377741a17c1f6718c371345a60988824f7d27349961a": 4
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Jasmine Pearls",
+      "category": "Tea",
+      "price": 14,
+      "description": "Hand-rolled green tea scented with jasmine.",
+      "image": "/img/products/jasmine-pearls.svg"
+    },
+    {
+      "id": 2,
+      "name": "Assam Breakfast",
+      "category": "Tea",
+      "price": 11,
+      "description": "Malty, bold black tea for mornings.",
+      "image": "/img/products/assam-breakfast.svg"
+    },
+    {
+      "id": 3,
+      "name": "Roasted Oolong",
+      "category": "Tea",
+      "price": 16,
+      "description": "Toasty, mineral oolong with a long finish.",
+      "image": "/img/products/roasted-oolong.svg"
+    },
+    {
+      "id": 4,
+      "name": "Sencha Reserve",
+      "category": "Tea",
+      "price": 18,
+      "description": "Fresh, grassy Japanese green tea.",
+      "image": "/img/products/sencha-reserve.svg"
+    },
+    {
+      "id": 5,
+      "name": "Stoneware Teapot",
+      "category": "Teaware",
+      "price": 48,
+      "description": "Hand-finished 600ml teapot with steel infuser.",
+      "image": "/img/products/stoneware-teapot.svg"
+    },
+    {
+      "id": 6,
+      "name": "Ceramic Cup Set",
+      "category": "Teaware",
+      "price": 32,
+      "description": "Set of two glazed cups.",
+      "image": "/img/products/ceramic-cup-set.svg"
+    },
+    {
+      "id": 7,
+      "name": "Bamboo Tea Scoop",
+      "category": "Teaware",
+      "price": 9,
+      "description": "Carved bamboo measuring scoop.",
+      "image": "/img/products/bamboo-tea-scoop.svg"
+    },
+    {
+      "id": 8,
+      "name": "Cast Iron Kettle",
+      "category": "Teaware",
+      "price": 65,
+      "description": "Enamelled 1L kettle that holds heat.",
+      "image": "/img/products/cast-iron-kettle.svg"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "author": "Sara Khan",
+      "rating": 5,
+      "text": "Lovely jasmine tea, arrived fast.",
+      "createdAt": "2026-10-25T08:44:18.945Z"
+    },
+    {
+      "id": 2,
+      "author": "Sara Khan",
+      "rating": 5,
+      "text": "Lovely jasmine tea, arrived fast.",
+      "createdAt": "2026-11-29T14:46:01.888Z"
+    },
+    {
+      "id": 3,
+      "author": "Sara Khan",
+      "rating": 5,
+      "text": "Lovely jasmine tea, arrived fast.",
+      "createdAt": "2026-11-29T14:47:33.991Z"
+    },
+    {
+      "id": 4,
+      "author": "Sara Khan",
+      "rating": 5,
+      "text": "Lovely jasmine tea, arrived fast.",
+      "createdAt": "2026-11-29T14:50:12.687Z"
+    }
+  ],
+  "carts": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+  },
+  "orders": [
+    {
+      "id": "KK-00001",
+      "userId": 1,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Jasmine Pearls",
+          "price": 14,
+          "qty": 3,
+          "lineTotal": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 5,
+      "total": 47,
+      "contact": {
+        "name": "Sara Khan",
+        "email": "sara1792917858727@example.com"
+      },
+      "delivery": {
+        "address": "12 Mall Rd",
+        "city": "Rawalpindi",
+        "postal": "46000"
+      },
+      "payment": "cod",
+      "status": "Placed",
+      "createdAt": "2026-10-25T08:44:18.954Z"
+    },
+    {
+      "id": "KK-00002",
+      "userId": 2,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Jasmine Pearls",
+          "image": "/img/products/jasmine-pearls.svg",
+          "price": 14,
+          "qty": 3,
+          "lineTotal": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 5,
+      "total": 47,
+      "contact": {
+        "name": "Sara Khan",
+        "email": "sara1795963561537@example.com"
+      },
+      "delivery": {
+        "address": "12 Mall Rd",
+        "city": "Rawalpindi",
+        "postal": "46000"
+      },
+      "payment": "cod",
+      "status": "Placed",
+      "createdAt": "2026-11-29T14:46:01.902Z"
+    },
+    {
+      "id": "KK-00003",
+      "userId": 3,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Jasmine Pearls",
+          "image": "/img/products/jasmine-pearls.svg",
+          "price": 14,
+          "qty": 3,
+          "lineTotal": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 5,
+      "total": 47,
+      "contact": {
+        "name": "Sara Khan",
+        "email": "sara1795963653685@example.com"
+      },
+      "delivery": {
+        "address": "12 Mall Rd",
+        "city": "Rawalpindi",
+        "postal": "46000"
+      },
+      "payment": "cod",
+      "status": "Placed",
+      "createdAt": "2026-11-29T14:47:33.998Z"
+    },
+    {
+      "id": "KK-00004",
+      "userId": 4,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Jasmine Pearls",
+          "image": "/img/products/jasmine-pearls.svg",
+          "price": 14,
+          "qty": 3,
+          "lineTotal": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 5,
+      "total": 47,
+      "contact": {
+        "name": "Sara Khan",
+        "email": "sara1795963812398@example.com"
+      },
+      "delivery": {
+        "address": "12 Mall Rd",
+        "city": "Rawalpindi",
+        "postal": "46000"
+      },
+      "payment": "cod",
+      "status": "Placed",
+      "createdAt": "2026-11-29T14:50:12.694Z"
+    }
+  ],
+  "nextIds": {
+    "user": 5,
+    "review": 5,
+    "order": 5
+  }
+}
