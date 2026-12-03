@@ -1,0 +1,26 @@
+{
+  "name": "kettle-kiln-store",
+  "version": "1.0.0",
+  "description": "Kettle & Kiln tea store (Node.js, TypeORM, PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "start:dev": "node --watch server.js",
+    "test": "node api-test.js",
+    "setup:env": "node scripts/setup-env.js",
+    "db:check": "node scripts/check-db.js",
+    "db:migrate": "npm run migration:run",
+    "db:seed": "node scripts/seed-db.js",
+    "migration:run": "typeorm migration:run -d src/db/data-source.js",
+    "migration:revert": "typeorm migration:revert -d src/db/data-source.js",
+    "migration:show": "typeorm migration:show -d src/db/data-source.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20"
+  }
+}
