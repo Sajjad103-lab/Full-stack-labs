@@ -1,0 +1,14 @@
+FROM node:24-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev --no-audit
+FROM node:24-alpine
+RUN apk upgrade --no-cache
+WORKDIR /app
+COPY --from=deps /app/ ./
+COPY src src
+COPY server.js .
+USER node
+EXPOSE 3000
+CMD ["sh","-c","npm run migration:run && exec node server.js"]
+LABEL org.opencontainers.image.source="https://github.com/Sajjad103-lab/lab13-store"

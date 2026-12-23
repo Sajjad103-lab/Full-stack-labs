@@ -1,0 +1,11 @@
+**
+!package*.json
+!server.js
+!src/
+!public/
+public/js/app.bundle.js
+!client/
+!scripts/
+scripts/*
+!scripts/build-frontend.js
+!nginx.conf

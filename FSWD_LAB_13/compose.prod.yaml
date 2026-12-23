@@ -1,0 +1,12 @@
+services:
+  db:
+    build: !reset null
+  backend:
+    build: !reset null
+    environment:
+      NODE_ENV: production
+  frontend:
+    build: !reset null
+    read_only: true
+    tmpfs:
+      - /tmp
