@@ -1,4 +1,4 @@
-import { createElement, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { cartService } from '../public/js/services/cart.service.js';
 import { productService } from '../public/js/services/product.service.js';
@@ -8,36 +8,51 @@ import { session } from '../public/js/services/session.service.js';
 import { presentationFor } from '../public/js/data/product-presentation.js';
 import { productImage } from '../public/js/views/product-image.js';
 
-const h = createElement;
 const NEXT = 'index.html#shop';
-const CATEGORIES = ['All', 'Tea', 'Teaware'];
+const filters = { All: 'All', Tea: 'Loose-Leaf Tea', Teaware: 'Handcrafted Teaware', Best: 'Best Sellers' };
+const featured = [1, 5, 2, 6, 8];
+const params = new URLSearchParams(location.search);
 
 function ProductCard({ product, busy, onAdd }) {
   const look = presentationFor(product);
-  return h('div', { className: 'col-6 col-lg-3', key: product.id },
-    h('article', { className: 'product-card' },
-      h('div', { className: 'product-art', style: { background: look.tone },
-        dangerouslySetInnerHTML: { __html: productImage(product, look) } }),
-      h('div', { className: 'product-body' },
-        h('span', { className: 'product-cat' }, product.category),
-        h('h3', { className: 'product-title' }, product.name),
-        h('p', { className: 'small text-secondary mt-1' }, product.description),
-        h('div', { className: 'd-flex justify-content-between align-items-center mt-auto pt-2' },
-          h('span', { className: 'price' }, money(product.price)),
-          h('button', {
-            className: 'btn btn-leaf btn-sm',
-            type: 'button',
-            disabled: busy,
-            onClick: () => onAdd(product),
-          }, busy ? 'Adding…' : 'Add to cart'),
-        ),
-      ),
-    ),
+  const id = Number(product.id);
+  const status = featured.includes(id) ? ' \u00b7 Bestseller' : id === 3 ? ' \u00b7 Specialty' : '';
+  return (
+    <article className="product-card">
+      <div className="product-art" style={{ background: look.tone }}>
+        <div dangerouslySetInnerHTML={{ __html: productImage(product, look) }} />
+        <span className="product-cat">{product.category}{status}</span>
+      </div>
+      <div className="product-body">
+        <h3 className="product-title">{product.name}</h3>
+        <p>{product.description}</p>
+        <div className="card-actions">
+          <span className="price">{money(product.price)}</span>
+          <button className="btn btn-leaf btn-sm" disabled={busy} onClick={() => onAdd(product)}>
+            {busy ? 'Adding...' : 'Add to Cart +'}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 
 function ProductCatalog() {
-  const [category, setCategory] = useState('All');
+  const [category, setCategory] = useState(params.get('category') || 'All');
+  const [search, setSearch] = useState(params.has('search'));
+  const [query, setQuery] = useState('');
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    function navigate({ detail }) {
+      setCategory(detail === 'search' ? 'All' : detail);
+      setQuery('');
+      setSearch(detail === 'search');
+      if (detail === 'search') document.querySelector('#catalogSearch')?.focus();
+    }
+    document.addEventListener('catalog:filter', navigate);
+    return () => document.removeEventListener('catalog:filter', navigate);
+  }, []);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -48,12 +63,12 @@ function ProductCatalog() {
     let active = true;
     setLoading(true);
     setError('');
-    productService.list(category)
+    productService.list()
       .then((items) => { if (active) setProducts(items); })
       .catch((err) => { if (active) setError(err.message || 'Unable to load products.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [category]);
+  }, []);
 
   useEffect(() => {
     if (!notice) return undefined;
@@ -79,39 +94,53 @@ function ProductCatalog() {
     }
   }
 
-  return h('section', { 'aria-label': 'Product catalogue' },
-    h('div', { className: 'd-flex flex-wrap justify-content-between align-items-end gap-3 mb-4' },
-      h('h2', { className: 'mb-0' }, 'The collection'),
-      h('div', { className: 'd-flex gap-2', role: 'group', 'aria-label': 'Filter products' },
-        CATEGORIES.map((item) => h('button', {
-          key: item,
-          className: `filter-btn${category === item ? ' active' : ''}`,
-          type: 'button',
-          'aria-pressed': category === item,
-          onClick: () => setCategory(item),
-        }, item)),
-      ),
-    ),
-    notice && h('p', { className: 'text-success', role: 'status' }, notice),
-    loading
-      ? h('p', { className: 'text-secondary', role: 'status' }, 'Loading products…')
-      : error
-        ? h('p', { className: 'text-danger', role: 'alert' }, error)
-        : products.length
-          ? h('div', { className: 'row g-4' },
-            products.map((product) => h(ProductCard, {
-              key: product.id,
-              product,
-              busy,
-              onAdd: addToCart,
-            })),
-          )
-          : h('p', { className: 'text-secondary' }, 'No products found.'),
+  const favorites = featured.map(id => products.find(p => Number(p.id) === id)).filter(Boolean);
+  const visible = (category === 'Best' ? favorites : products).filter(p =>
+    (category !== 'Tea' && category !== 'Teaware' || p.category === category) &&
+    [p.name, p.description, p.category].join(' ').toLowerCase().includes(query.trim().toLowerCase())
   );
+  function card(product) {
+    return <ProductCard key={product.id} product={product} busy={busy} onAdd={addToCart} />;
+  }
+
+  return <>
+    <div className="collection-head">
+      <h2>Curated Collection</h2>
+      <div className="actions" role="group" aria-label="Filter products">
+        {Object.entries(filters).map(([key, label]) =>
+          <button key={key} className="filter-btn" aria-pressed={category === key}
+            onClick={() => setCategory(key)}>{label}</button>)}
+      </div>
+    </div>
+    {search && <div className="search-row">
+      <input id="catalogSearch" type="search" className="form-control" autoFocus
+        placeholder="Search tea and teaware" aria-label="Search products"
+        value={query} onChange={e => setQuery(e.target.value)} />
+      <button className="filter-btn" onClick={() => { setSearch(false); setQuery(''); }}>Close</button>
+    </div>}
+    {notice && <div className="cart-notice" role="status">{notice}</div>}
+    {loading ? <p role="status">Loading products...</p> : error ? <p role="alert">{error}</p>
+      : visible.length ? <div className="products">{visible.map(card)}</div> : <p>No products found.</p>}
+    {favorites.length > 0 && <section className="favorites">
+      <div className="collection-head">
+        <h2>Customer Favorites</h2>
+        <div className="actions">
+          {[-1, 1].map(step => <button key={step} className="filter-btn"
+            aria-label={step < 0 ? 'Previous favorite' : 'Next favorite'}
+            onClick={() => setSlide(i => (i + step + favorites.length) % favorites.length)}>
+            {step < 0 ? '\u2039' : '\u203a'}
+          </button>)}
+        </div>
+      </div>
+      <div className="products" aria-live="polite">
+        {favorites.slice(slide).concat(favorites.slice(0, slide)).slice(0, 4).map(card)}
+      </div>
+    </section>}
+  </>;
 }
 
 export function mountCatalog() {
   const element = document.getElementById('productCatalog');
   if (!element) throw new Error('Product catalogue mount point was not found.');
-  createRoot(element).render(h(ProductCatalog));
+  createRoot(element).render(<ProductCatalog />);
 }
